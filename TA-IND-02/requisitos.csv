@@ -1,0 +1,21 @@
+id,tipo,requisito,moscow,esfuerzo,justificacion
+RF-01,Funcional,Registrar la recepcion de un vehiculo con placa marca modelo kilometraje y motivo de ingreso,Must,2,Sin recepcion no existe el proceso del taller
+RF-02,Funcional,Generar una orden de trabajo con numero unico a partir de cada recepcion,Must,2,Es el documento central que ordena todo el trabajo
+RF-03,Funcional,Cambiar el estado de la orden entre recibido diagnostico en reparacion esperando repuesto terminado y entregado,Must,3,Permite saber en que etapa esta cada vehiculo
+RF-04,Funcional,Asignar uno o mas mecanicos a cada orden de trabajo,Should,2,Mejora el control de carga pero el taller puede operar sin ello
+RF-05,Funcional,Elaborar una cotizacion con mano de obra y repuestos y registrar su aprobacion o rechazo,Must,5,Evita disputas de precio con el cliente
+RF-06,Funcional,Registrar los repuestos usados en cada orden y descontarlos del inventario,Must,4,Sin descuento el inventario deja de ser confiable
+RF-07,Funcional,Mostrar el stock actual de cada repuesto y alertar cuando baje del minimo,Should,3,Reduce paradas por falta de repuestos
+RF-08,Funcional,Registrar compras a proveedores y aumentar el stock correspondiente,Should,3,Mantiene el stock al dia aunque se puede ajustar a mano
+RF-09,Funcional,Notificar al cliente por WhatsApp o SMS cuando cambie el estado de su orden,Could,4,Valioso para el cliente pero depende de un servicio externo
+RF-10,Funcional,Consultar el historial de servicios de un vehiculo por placa,Must,3,Es la consulta mas frecuente en recepcion
+RF-11,Funcional,Emitir un comprobante de entrega con el detalle de trabajos y repuestos,Should,2,Respalda la entrega pero puede hacerse manual al inicio
+RF-12,Funcional,Registrar pagos incluidos abonos parciales y mostrar el saldo pendiente por orden,Should,4,Evita perdidas por cobros no registrados
+RC-01,Calidad,Mostrar el historial de una placa en maximo 2 s con 10000 ordenes en el 95 % de las consultas,Should,3,Rendimiento aceptable con el volumen esperado
+RC-02,Calidad,Registrar una recepcion completa en menos de 3 min tras 30 min de capacitacion,Could,2,Meta de usabilidad que se ajusta con la practica
+RC-03,Calidad,Disponibilidad minima del 99 % en horario laboral 08:00-18:00 lunes a sabado,Should,5,El taller depende del sistema durante la jornada
+RC-04,Calidad,Respaldo automatico diario y restauracion de datos en menos de 1 h,Must,5,Perder los datos del taller seria irreparable
+RC-05,Calidad,Exigir contrasena de minimo 8 caracteres y bloquear la cuenta tras 5 intentos fallidos,Must,4,Protege informacion de clientes y precios
+RC-06,Calidad,Restringir cotizaciones precios y pagos a administrador y caja con auditoria de cambios,Should,3,Controla manejo de dinero pero requiere roles
+RC-07,Calidad,El 90 % de las tareas principales deben completarse en maximo 4 clics,Could,3,Mejora la comodidad sin ser critico
+RC-08,Calidad,Funcionar en Chrome y Firefox actuales y en pantallas desde 360 px,Could,3,Util para uso en celular en el taller
