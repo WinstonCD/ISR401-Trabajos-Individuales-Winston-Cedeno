@@ -153,7 +153,7 @@ El esfuerzo se estimó en puntos relativos (total: 65). Los requisitos \emph{Mus
 \pend{revisar categorías y justificaciones con criterio propio; si cambian, actualizar requisitos.csv}
 
 \section{Análisis Kano}
-Se aplicó el cuestionario Kano a \pend{número, mínimo 5} personas vinculadas con talleres mecánicos (\pend{perfiles: propietarios, mecánicos, clientes}), con pregunta funcional y disfuncional para cada una de las 8 características de la Tabla~\ref{tab:caract}. Las evidencias originales se resguardan en una carpeta institucional privada y se registran en \texttt{evidencias/MANIFIESTO.md}.
+Se aplicó el cuestionario Kano a 5 personas vinculadas con talleres mecánicos (1 propietario o administrador, 2 mecánicos o empleados y 2 clientes), con pregunta funcional y disfuncional para cada una de las 8 características de la Tabla~\ref{tab:caract}. Las evidencias originales se resguardan en una carpeta institucional privada y se registran en \texttt{evidencias/MANIFIESTO.md}.
 
 \begin{table}[htbp]
 \centering\footnotesize
@@ -175,13 +175,83 @@ C8 & RF-03 & Seguimiento del estado de la reparación\\
 \end{tabularx}
 \end{table}
 
-\pend{insertar tabla con conteos A, O, M, I, R, Q y categoría por característica, desde datos/resultados\_kano.csv, y comentar cada resultado}
+Cada característica se clasificó con la tabla de evaluación (Tabla~\ref{tab:kano-eval}) y se asignó la categoría más frecuente; en caso de empate se señala. La Tabla~\ref{tab:kano-res} presenta los conteos por categoría.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Resultados del cuestionario Kano (n = 5)}
+\label{tab:kano-res}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.3cm}cccccc>{\raggedright\arraybackslash}p{2.4cm}@{}}
+\toprule
+\textbf{Cód.}&\textbf{Característica}&\textbf{A}&\textbf{O}&\textbf{M}&\textbf{I}&\textbf{R}&\textbf{Q}&\textbf{Categoría}\\
+\midrule
+C1 & Aviso por WhatsApp o SMS (RF-09) & 0 & 0 & 0 & 5 & 0 & 0 & I\\
+C2 & Historial por placa (RF-10) & 1 & 1 & 0 & 3 & 0 & 0 & I\\
+C3 & Alerta de stock mínimo (RF-07) & 1 & 0 & 0 & 4 & 0 & 0 & I\\
+C4 & Cotización aprobada por el cliente (RF-05) & 3 & 0 & 0 & 2 & 0 & 0 & A\\
+C5 & Comprobante de entrega (RF-11) & 0 & 0 & 1 & 4 & 0 & 0 & I\\
+C6 & Abonos con saldo pendiente (RF-12) & 0 & 0 & 1 & 2 & 0 & 2 & I (empate con Q)\\
+C7 & Uso desde el celular (RC-08) & 1 & 1 & 0 & 3 & 0 & 0 & I\\
+C8 & Seguimiento del estado (RF-03) & 2 & 0 & 0 & 3 & 0 & 0 & I\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\pend{interpretar los resultados de cada característica y sus limitaciones (tamaño de muestra)}
 
 \section{Votación ponderada}
-\pend{número de participantes (mínimo 3), perfiles, tabla con puntos totales y orden resultante desde datos/resultados\_votacion.csv, y comentario}
+Tres participantes repartieron 100 puntos entre los 20 requisitos. La Tabla~\ref{tab:votacion} muestra el total de puntos por requisito, su promedio y su rango; los empates reciben el rango promedio.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Puntos totales de la votación ponderada (3 participantes, 300 puntos en total)}
+\label{tab:votacion}
+\begin{tabular}{@{}lccc@{\hspace{1.2cm}}lccc@{}}
+\toprule
+\textbf{ID}&\textbf{Total}&\textbf{Prom.}&\textbf{Rango}&\textbf{ID}&\textbf{Total}&\textbf{Prom.}&\textbf{Rango}\\
+\midrule
+RF-01 & 17 & 5,67 & 7,5 & RF-11 & 10 & 3,33 & 18\\
+RF-02 & 16 & 5,33 & 11,5 & RF-12 & 18 & 6 & 3,5\\
+RF-03 & 16 & 5,33 & 11,5 & RC-01 & 17 & 5,67 & 7,5\\
+RF-04 & 15 & 5 & 14 & RC-02 & 14 & 4,67 & 15\\
+RF-05 & 17 & 5,67 & 7,5 & RC-03 & 17 & 5,67 & 7,5\\
+RF-06 & 18 & 6 & 3,5 & RC-04 & 16 & 5,33 & 11,5\\
+RF-07 & 18 & 6 & 3,5 & RC-05 & 16 & 5,33 & 11,5\\
+RF-08 & 11 & 3,67 & 16 & RC-06 & 18 & 6 & 3,5\\
+RF-09 & 10 & 3,33 & 18 & RC-07 & 10 & 3,33 & 18\\
+RF-10 & 19 & 6,33 & 1 & RC-08 & 7 & 2,33 & 20\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\pend{perfil de los tres participantes y comentario sobre el orden resultante}
 
 \section{Comparación de los tres órdenes}
-\pend{coincidencias y discrepancias entre MoSCoW, Kano y votación con su explicación. Indicar el coeficiente de Spearman entre MoSCoW y votación (datos/resultados\_spearman.csv), aclarando que MoSCoW tiene solo cuatro categorías y por ello se usaron rangos promedio para los empates}
+MoSCoW tiene solo cuatro categorías, por lo que genera muchos empates; para compararlo con la votación se usaron rangos promedio (Tabla~\ref{tab:rangos}). El coeficiente de Spearman entre MoSCoW y la votación (n = 20) fue $\rho = 0{,}527$, calculado como la correlación de Pearson entre los rangos promedio.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Rangos promedio de MoSCoW y de la votación (rango 1 = mayor prioridad)}
+\label{tab:rangos}
+\begin{tabular}{@{}lccc@{\hspace{1.2cm}}lccc@{}}
+\toprule
+\textbf{ID}&\textbf{MoSCoW}&\textbf{R. MoSCoW}&\textbf{R. votación}&\textbf{ID}&\textbf{MoSCoW}&\textbf{R. MoSCoW}&\textbf{R. votación}\\
+\midrule
+RF-01 & Must & 4,5 & 7,5 & RF-11 & Should & 12,5 & 18\\
+RF-02 & Must & 4,5 & 11,5 & RF-12 & Should & 12,5 & 3,5\\
+RF-03 & Must & 4,5 & 11,5 & RC-01 & Should & 12,5 & 7,5\\
+RF-04 & Should & 12,5 & 14 & RC-02 & Could & 18,5 & 15\\
+RF-05 & Must & 4,5 & 7,5 & RC-03 & Should & 12,5 & 7,5\\
+RF-06 & Must & 4,5 & 3,5 & RC-04 & Must & 4,5 & 11,5\\
+RF-07 & Should & 12,5 & 3,5 & RC-05 & Must & 4,5 & 11,5\\
+RF-08 & Should & 12,5 & 16 & RC-06 & Should & 12,5 & 3,5\\
+RF-09 & Could & 18,5 & 18 & RC-07 & Could & 18,5 & 18\\
+RF-10 & Must & 4,5 & 1 & RC-08 & Could & 18,5 & 20\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\pend{explicar coincidencias y discrepancias entre MoSCoW, Kano y votación, y qué indica el valor de $\rho$}
 
 \section{Decisión: lista priorizada de la primera versión}
 \pend{lista final de requisitos incluidos, justificación de los que quedan fuera y limitaciones del estudio (tamaño de muestra, perfil de los participantes)}
