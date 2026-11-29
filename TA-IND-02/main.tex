@@ -31,7 +31,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Este informe prioriza veinte requisitos de un sistema de gestión para un taller mecánico mediante MoSCoW, el modelo de Kano y la votación ponderada de 100 puntos. Los requisitos se redactan según ISO/IEC/IEEE 29148:2018 \cite{iso29148}. Los datos de Kano y de votación provienen de personas vinculadas con talleres mecánicos. Se comparan los tres órdenes, se calcula la correlación de Spearman entre MoSCoW y la votación y se propone la lista de la primera versión. \pend{completar con los hallazgos principales una vez calculados}
+Este informe prioriza veinte requisitos de un sistema de gestión para un taller mecánico mediante MoSCoW, el modelo de Kano y la votación ponderada de 100 puntos. Los requisitos se redactan según ISO/IEC/IEEE 29148:2018 \cite{iso29148}. Los datos de Kano y de votación provienen de personas vinculadas con talleres mecánicos. Se comparan los tres órdenes, se calcula la correlación de Spearman entre MoSCoW y la votación y se propone la lista de la primera versión. Siete de las ocho características evaluadas con Kano resultaron indiferentes y solo la cotización aprobada por el cliente fue de entusiasmo. La correlación de Spearman entre MoSCoW y la votación fue $\rho = 0{,}527$. La primera versión incluye 13 de los 20 requisitos.
 \end{abstract}
 
 \section{Contexto y fundamento}
@@ -111,7 +111,16 @@ El dominio asignado por sorteo es el \textbf{taller mecánico: órdenes de traba
 \end{longtable}
 \normalsize
 
-\pend{ajustar requisitos y cifras según lo que indiquen los participantes del taller}
+\section{Metodología}
+\textbf{Estimación del esfuerzo.} El esfuerzo de cada requisito se estimó en puntos relativos de 2 a 5, según su complejidad: las funciones de registro y consulta reciben 2 o 3 puntos, y las que combinan varias reglas o dependen de otros procesos, como la cotización, el respaldo y la disponibilidad, reciben 4 o 5. La suma es de 65 puntos. Son estimaciones del autor, sin validación con un equipo de desarrollo.
+
+\textbf{Kano.} El cuestionario se aplicó mediante un formulario de Google a cinco personas, con pregunta funcional (C\#-F) y disfuncional (C\#-D) de cinco opciones para cada característica. Cada par de respuestas se clasificó con la Tabla~\ref{tab:kano-eval} y la categoría de la característica es la más frecuente. Si hay empate, se aplica el orden de desempate M, O, A, I adoptado en este trabajo. Además se calcularon dos coeficientes por característica: el de satisfacción, $(A+O)/(A+O+M+I)$, y el de insatisfacción, $-(O+M)/(A+O+M+I)$.
+
+\textbf{Votación ponderada.} Cada participante repartió 100 puntos entre los 20 requisitos; el formulario solo admite enteros de 0 a 100 y el cálculo verifica que cada votación sume exactamente 100. El puntaje de un requisito es la suma de los puntos recibidos y el rango 1 corresponde al mayor puntaje; los empates reciben el rango promedio.
+
+\textbf{Correlación de Spearman.} MoSCoW se ordenó como \emph{Must} > \emph{Should} > \emph{Could} > \emph{Won't} y se convirtió en rangos promedio. El coeficiente es la correlación de Pearson entre esos rangos y los de la votación, lo que corrige los empates.
+
+\textbf{Reproducibilidad y privacidad.} Los datos originales exportados de los formularios están en \texttt{datos/} y el script \texttt{scripts/calcular.py} regenera todas las tablas de resultados. Los formularios no recogen nombre, correo ni teléfono, y el consentimiento es un campo obligatorio de cada uno.
 
 \section{Clasificación MoSCoW}
 El esfuerzo se estimó en puntos relativos (total: 65). Los requisitos \emph{Must} suman 28 puntos, es decir, el 43,1\,\% del esfuerzo, por debajo del límite del 60\,\%.
@@ -149,8 +158,6 @@ El esfuerzo se estimó en puntos relativos (total: 65). Los requisitos \emph{Mus
 \textbf{RC-08} & Could & 3 & Útil para el uso en celular dentro del taller. \\
 \end{longtable}
 \normalsize
-
-\pend{revisar categorías y justificaciones con criterio propio; si cambian, actualizar requisitos.csv}
 
 \section{Análisis Kano}
 Se aplicó el cuestionario Kano a 5 personas vinculadas con talleres mecánicos (1 propietario o administrador, 2 mecánicos o empleados y 2 clientes), con pregunta funcional y disfuncional para cada una de las 8 características de la Tabla~\ref{tab:caract}. Las evidencias originales se resguardan en una carpeta institucional privada y se registran en \texttt{evidencias/MANIFIESTO.md}.
@@ -197,10 +204,36 @@ C8 & Seguimiento del estado (RF-03) & 2 & 0 & 0 & 3 & 0 & 0 & I\\
 \end{tabular}
 \end{table}
 
-\pend{interpretar los resultados de cada característica y sus limitaciones (tamaño de muestra)}
+Siete de las ocho características se clasificaron como indiferentes (I). El aviso por WhatsApp o SMS (C1) obtuvo cinco de cinco respuestas indiferentes; el historial por placa (C2), la alerta de stock (C3), el comprobante de entrega (C5), el uso desde el celular (C7) y el seguimiento del estado (C8) tuvieron mayoría indiferente, con algunas respuestas de entusiasmo (A), desempeño (O) o básicas (M). La cotización aprobada por el cliente (C4) fue la única clasificada como entusiasmo: tres personas la valoraron como un extra agradable y dos fueron indiferentes. Ninguna característica resultó básica (M) por mayoría; el comprobante de entrega (C5) y los abonos (C6) recibieron una respuesta básica cada uno.
+
+En los abonos con saldo pendiente (C6), dos de cinco respuestas cayeron en la categoría cuestionable (Q), es decir, la respuesta funcional y la disfuncional fueron contradictorias. Esto sugiere que la pregunta pudo ser ambigua para algunos participantes o que respondieron sin distinguir presencia y ausencia. Esa característica quedó en empate entre I y Q.
+
+Con cinco participantes, una sola respuesta cambia la categoría de una característica, por lo que la clasificación Kano se toma como una señal orientativa y no como un resultado concluyente. Además, el predominio de respuestas indiferentes indica que, para esta muestra, la mayoría de las funciones evaluadas no marca una diferencia en la satisfacción, aunque eso no equivale a que sean innecesarias para la operación del taller.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Coeficientes de satisfacción e insatisfacción de Kano}
+\label{tab:kano-coef}
+\begin{tabularx}{\linewidth}{@{}p{1cm}Xcc@{}}
+\toprule
+\textbf{Cód.}&\textbf{Característica}&\textbf{Satisfacción}&\textbf{Insatisfacción}\\
+\midrule
+C1 & Aviso por WhatsApp o SMS & 0,0 & 0,0\\
+C2 & Historial por placa & 0,4 & -0,2\\
+C3 & Alerta de stock mínimo & 0,2 & 0,0\\
+C4 & Cotización aprobada por el cliente & 0,6 & 0,0\\
+C5 & Comprobante de entrega & 0,0 & -0,2\\
+C6 & Abonos con saldo pendiente & 0,0 & -0,333\\
+C7 & Uso desde el celular & 0,4 & -0,2\\
+C8 & Seguimiento del estado & 0,4 & 0,0\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La cotización aprobada por el cliente (C4) tiene el mayor coeficiente de satisfacción (0,6), lo que coincide con su clasificación de entusiasmo. En las demás, la satisfacción va de 0 a 0,4 y la insatisfacción de 0 a $-0{,}33$; la mayor insatisfacción por ausencia corresponde a los abonos con saldo pendiente (C6). Los valores son bajos en general, coherente con el predominio de respuestas indiferentes.
 
 \section{Votación ponderada}
-Tres participantes repartieron 100 puntos entre los 20 requisitos. La Tabla~\ref{tab:votacion} muestra el total de puntos por requisito, su promedio y su rango; los empates reciben el rango promedio.
+Tres participantes (un propietario, un mecánico y un cliente) repartieron 100 puntos entre los 20 requisitos. La Tabla~\ref{tab:votacion} muestra el total de puntos por requisito, su promedio y su rango; los empates reciben el rango promedio.
 
 \begin{table}[htbp]
 \centering\footnotesize
@@ -224,7 +257,9 @@ RF-10 & 19 & 6,33 & 1 & RC-08 & 7 & 2,33 & 20\\
 \end{tabular}
 \end{table}
 
-\pend{perfil de los tres participantes y comentario sobre el orden resultante}
+El historial de servicios por placa (RF-10) obtuvo el mayor puntaje (19 puntos). Con 18 puntos cada uno le siguen el descuento de repuestos del inventario (RF-06), la alerta de stock (RF-07), los pagos y abonos (RF-12) y las restricciones de rol con auditoría (RC-06). Los requisitos con menos puntos fueron el uso desde el celular (RC-08, 7 puntos), seguido de la notificación al cliente (RF-09), el comprobante de entrega (RF-11) y el máximo de 4 clics (RC-07), con 10 puntos cada uno.
+
+Los puntajes totales se concentran en un rango estrecho: 15 de los 20 requisitos reciben entre 14 y 19 puntos de un total posible de 300. Esto indica que los tres participantes repartieron los puntos de forma bastante pareja, de modo que diferencias de uno o dos puntos no son significativas y generan los empates que muestra la Tabla~\ref{tab:votacion}. La diferencia más clara está entre el grupo superior (14 a 19 puntos) y los cuatro requisitos con 10 puntos o menos.
 
 \section{Comparación de los tres órdenes}
 MoSCoW tiene solo cuatro categorías, por lo que genera muchos empates; para compararlo con la votación se usaron rangos promedio (Tabla~\ref{tab:rangos}). El coeficiente de Spearman entre MoSCoW y la votación (n = 20) fue $\rho = 0{,}527$, calculado como la correlación de Pearson entre los rangos promedio.
@@ -251,12 +286,55 @@ RF-10 & Must & 4,5 & 1 & RC-08 & Could & 18,5 & 20\\
 \end{tabular}
 \end{table}
 
-\pend{explicar coincidencias y discrepancias entre MoSCoW, Kano y votación, y qué indica el valor de $\rho$}
+\subsection{Coincidencias}
+El historial por placa (RF-10) coincide entre MoSCoW y votación: es \emph{Must} y obtuvo el mayor puntaje. En el extremo opuesto, la notificación por WhatsApp o SMS (RF-09), el uso desde el celular (RC-08) y el máximo de clics (RC-07) son \emph{Could} y quedaron entre los menos votados; en Kano, RF-09 y RC-08 fueron mayoritariamente indiferentes. La cotización aprobada por el cliente (RF-05) es \emph{Must}, quedó en una posición intermedia alta en la votación (17 puntos) y fue la única característica de entusiasmo en Kano, por lo que las tres técnicas la respaldan.
+
+\subsection{Discrepancias}
+La alerta de stock (RF-07), los pagos con abonos (RF-12) y las restricciones de rol (RC-06) son \emph{Should} en MoSCoW, pero figuran entre los más votados (18 puntos). La disponibilidad (RC-03) y el rendimiento del historial (RC-01) obtuvieron 17 puntos, por encima de varios requisitos \emph{Should}. En sentido inverso, el respaldo diario (RC-04), la contraseña con bloqueo (RC-05), la orden de trabajo (RF-02) y el cambio de estado (RF-03) son \emph{Must} y recibieron 16 puntos, ubicados a mitad de la tabla. El comprobante de entrega (RF-11) es \emph{Should} pero tuvo solo 10 puntos y fue indiferente en Kano.
+
+Una explicación posible es que MoSCoW responde a la necesidad para que la versión sea viable, que decide el analista, mientras que la votación refleja el valor percibido por quienes votan. Los requisitos de infraestructura y seguridad, como el respaldo y la contraseña, son imprescindibles para el sistema, pero su beneficio no es visible en la operación diaria. En cambio, el stock, el saldo pendiente y el control de precios se relacionan con tareas cotidianas del taller. Esta explicación es una interpretación y no se verificó con los participantes.
+
+\subsection{Correlación de Spearman}
+El valor $\rho = 0{,}527$ indica una correlación positiva moderada: en general, los requisitos mejor clasificados en MoSCoW tienden a recibir más puntos, pero la coincidencia es parcial. El resultado debe leerse con cautela por tres razones: MoSCoW solo tiene cuatro categorías y genera muchos empates; la votación proviene de tres participantes; y no se aplicó una prueba de significancia.
 
 \section{Decisión: lista priorizada de la primera versión}
-\pend{lista final de requisitos incluidos, justificación de los que quedan fuera y limitaciones del estudio (tamaño de muestra, perfil de los participantes)}
+La primera versión incluye los 13 requisitos de la Tabla~\ref{tab:v1}, que suman 46 de los 65 puntos de esfuerzo estimados (70,8\,\%). El criterio fue conservar todos los \emph{Must} y añadir los \emph{Should} que obtuvieron al menos 17 puntos en la votación. La lista final difiere de la clasificación MoSCoW inicial porque incorpora la evidencia de los participantes.
 
-\noindent{\footnotesize\textbf{Uso de IA.} Se utilizó Claude (Anthropic, modelo Claude Sonnet 5.5) como apoyo para el borrador de la redacción de los requisitos, la estructura del documento y el script de cálculo. El autor revisó, modificó y validó los requisitos y verificó los resultados del script con un cálculo manual de una muestra. Los datos de campo (Kano y votación) fueron obtenidos directamente por el autor de personas reales.}\par
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Requisitos incluidos en la primera versión}
+\label{tab:v1}
+\begin{tabularx}{\linewidth}{@{}p{1.2cm}p{1.6cm}p{1cm}X@{}}
+\toprule
+\textbf{ID}&\textbf{MoSCoW}&\textbf{Votos}&\textbf{Razón de inclusión}\\
+\midrule
+RF-01, RF-02, RF-03 & Must & 16--17 & Forman el flujo base: recepción, orden de trabajo y estados.\\
+RF-05 & Must & 17 & Cotización aprobada; única característica de entusiasmo en Kano.\\
+RF-06 & Must & 18 & El inventario solo es confiable si los repuestos se descuentan.\\
+RF-10 & Must & 19 & Requisito más votado.\\
+RC-04, RC-05 & Must & 16 & Respaldo y control de acceso, necesarios aunque se perciban poco.\\
+RF-07 & Should & 18 & Muy votado; evita paradas por falta de repuestos.\\
+RF-12 & Should & 18 & Muy votado; controla cobros y saldos.\\
+RC-06 & Should & 18 & Muy votado; protege precios y pagos.\\
+RC-01, RC-03 & Should & 17 & Rendimiento y disponibilidad con 17 puntos cada uno.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Quedan fuera siete requisitos, que suman 19 puntos de esfuerzo:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{RF-09 (notificación por WhatsApp o SMS):} 10 puntos, indiferente en Kano y depende de un servicio externo; el taller puede avisar por llamada.
+\item \textbf{RF-11 (comprobante de entrega):} 10 puntos e indiferente en Kano; puede emitirse manualmente al inicio.
+\item \textbf{RC-07 (máximo de 4 clics) y RC-02 (recepción en menos de 3 min):} 10 y 14 puntos; son metas de usabilidad que se miden mejor con la primera versión funcionando.
+\item \textbf{RC-08 (uso desde el celular):} 7 puntos, el menos votado; puede posponerse sin afectar la operación básica.
+\item \textbf{RF-08 (compras a proveedores):} 11 puntos; el stock puede ajustarse manualmente mientras tanto.
+\item \textbf{RF-04 (asignación de mecánicos):} 15 puntos; el taller puede operar sin ella.
+\end{itemize}
+
+\subsection{Limitaciones}
+La muestra es pequeña y no probabilística: cinco personas en Kano (un solo propietario) y tres en la votación. Una respuesta distinta cambiaría varias clasificaciones. No se conservan capturas de las conversaciones de contacto con los participantes; el respaldo de las respuestas son las exportaciones originales de Google Forms registradas en el manifiesto. Los puntos de esfuerzo son estimaciones relativas hechas por el autor y no fueron validadas con un equipo de desarrollo. Además, la votación no distinguió el perfil de quienes votaron, por lo que no se pudo comparar la opinión de propietarios, mecánicos y clientes. Del contacto con los participantes no se conservaron capturas ni constancias; el respaldo de las respuestas son las exportaciones de Google Forms descritas en el manifiesto. Conviene repetir la priorización con una muestra mayor antes de comprometer el alcance definitivo.
+
+\noindent{\footnotesize\textbf{Uso de IA.} Se utilizó Claude (Anthropic, modelo Claude Sonnet 5.5) como apoyo para el borrador de la redacción de los requisitos, la estructura del documento, el script de cálculo y el borrador de la interpretación de resultados, la comparación y la decisión final. El autor revisó, modificó y validó los requisitos y verificó los resultados del script con un cálculo manual de una muestra. Los datos de campo (Kano y votación) fueron obtenidos directamente por el autor de personas reales.}\par
 
 \section*{Referencias}
 \printbibliography[heading=none]
