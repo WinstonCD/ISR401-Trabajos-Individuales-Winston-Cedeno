@@ -1,0 +1,18 @@
+REGISTRO DE OBSERVACIONES — EQUIPO #2 CMR
+Actividad: GA-SUM-02 (EXP-1)
+Tema: Técnicas de elicitación y herramientas automatizadas de apoyo a la IR
+Herramientas: Claude y Taiga
+Duración observada: 21 minutos (tiempo asignado: 30 minutos)
+
+- Robinson explicó qué son Claude, Taiga y las técnicas de elicitación.
+- Mendoza explicó por qué eligieron Claude e indicó que utilizan la IA “solo como apoyo”.
+- Chavarría explicó una tabla comparativa entre Claude y Taiga y advirtió que se debe tener cuidado con la IA generativa porque puede presentar alucinaciones.
+
+DEMOSTRACIÓN EN VIVO
+- Antes de iniciar la práctica hubo una pausa de aproximadamente 7 minutos porque no se había iniciado sesión.
+- Robinson mostró cómo utiliza Claude para trabajar con requisitos. Durante esta parte tuvo dificultades al utilizar la laptop.
+- Al abrir Taiga hubo otra pausa de aproximadamente 2 minutos porque no se había iniciado sesión.
+- Chavarría mostró cómo organizan el proyecto en Taiga y creó una historia de usuario.
+- Mendoza mostró cómo crear un sprint y agregar un tablero Kanban.
+
+Nota del evaluador: registro redactado a partir de las observaciones tomadas durante la exposición. Los tiempos de pausa son aproximados.

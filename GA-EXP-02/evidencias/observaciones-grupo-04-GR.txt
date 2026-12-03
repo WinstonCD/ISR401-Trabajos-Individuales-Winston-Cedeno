@@ -1,0 +1,22 @@
+REGISTRO DE OBSERVACIONES — EQUIPO #4 GR
+Actividad: GA-SUM-02 (EXP-1)
+Tema: Técnicas de elicitación y herramientas automatizadas de apoyo a la IR
+Herramientas: ReqView y Gemini
+Duración observada: 37 minutos (tiempo asignado: 30 minutos)
+
+- Rivera presentó el contexto del PFC.
+- Técnica 1: entrevista semiestructurada.
+- Técnica 2: observación directa (shadowing).
+- Rivera explicó las herramientas ReqView y Gemini.
+- Gilces comparó ReqView con Gemini y explicó brevemente lo que mostrarían en la demostración en vivo.
+
+DEMOSTRACIÓN EN VIVO
+- Gilces proporcionó a Gemini un prompt preparado, adjuntó el archivo acta_anonimizada y señaló que se debe indicar a la IA que no invente funciones que no estén respaldadas en el texto.
+- Gilces mostró una auditoría de corrección de los resultados de Gemini.
+- Gilces mostró cómo crear un proyecto en ReqView; luego añadió un requisito en STRS y otro en SRS.
+- Al enlazar un requisito con otro tuvo un inconveniente y explicó una solución basada en su experiencia utilizando ReqView.
+- Gilces mostró los formatos disponibles para exportar requisitos, exportó a DOCX y enseñó otros formatos.
+- Gilces dio una recomendación sobre PVia y mitigación y respondió preguntas.
+- Rivera participó en la exposición, pero no realizó una demostración práctica.
+
+Nota del evaluador: registro redactado a partir de las observaciones tomadas durante la exposición. No es una transcripción literal.

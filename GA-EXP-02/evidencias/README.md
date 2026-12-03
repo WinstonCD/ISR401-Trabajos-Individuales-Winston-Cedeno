@@ -1,5 +1,11 @@
 # Evidencias de observación
 
-La guía-rúbrica prohíbe filmar o grabar audio/video a los expositores. Los informes se basan en observación directa y notas del evaluador: herramientas mostradas, funciones demostradas, técnicas mencionadas, duración, legibilidad, respuestas y fuentes revisadas.
+Esta carpeta reúne los apuntes originales organizados del evaluador para los tres equipos observados:
 
-No se agregan capturas ni grabaciones no suministradas. Para mejorar trazabilidad, completar referencias a diapositivas y preguntas técnicas solo si constan en los apuntes originales.
+- `observaciones-grupo-01-APS.txt`: Visual Paradigm y Figma Make.
+- `observaciones-grupo-02-CMR.txt`: Claude y Taiga.
+- `observaciones-grupo-04-GR.txt`: ReqView y Gemini.
+
+Cada TXT registra técnicas de elicitación, explicación de herramientas, demostraciones, incidencias observadas y duración. Los textos están redactados y organizados a partir de las notas proporcionadas por el evaluador; no son transcripciones literales.
+
+No es necesario añadir capturas o grabaciones para que estos registros sean válidos como apuntes. Si se agregan diapositivas u otros archivos, deben ser materiales efectivamente entregados o autorizados y no deben contener datos personales innecesarios.

@@ -8,11 +8,27 @@
 **Fecha:** 2 de diciembre de 2026
 
 ## Estructura
-- `main.tex`: fuente principal con los tres informes individuales.
-- `main.pdf`: PDF consolidado (se compila desde Overleaf).
-- `evidencias/README.md`: alcance de las observaciones registradas.
+```
+GA-EXP-02/
+├── README.md
+├── main.tex
+├── main.pdf
+├── referencias.bib
+├── evidencias/
+│   ├── README.md
+│   ├── observaciones-grupo-01-APS.txt
+│   ├── observaciones-grupo-02-CMR.txt
+│   └── observaciones-grupo-04-GR.txt
+└── informes/
+    ├── grupo-01-APS.tex
+    ├── grupo-02-CMR.tex
+    └── grupo-04-GR.tex
+```
 
-Se evalúan los equipos #1 APS, #2 CMR y #4 GR. Se excluye al Equipo #3 por ser el equipo del evaluador.
+Se evalúan los equipos #1 APS, #2 CMR y #4 GR. Se excluye al Equipo #3 porque es el equipo del evaluador.
+
+## Evidencias
+La carpeta `evidencias/` contiene tres registros TXT, uno por cada equipo observado. Cada archivo organiza las notas tomadas durante la exposición: técnicas explicadas, herramientas, demostraciones, incidencias y duración. Son apuntes del evaluador, no transcripciones literales ni grabaciones.
 
 ## Compilación
 En Overleaf seleccionar **pdfLaTeX**. Localmente:
@@ -20,32 +36,23 @@ En Overleaf seleccionar **pdfLaTeX**. Localmente:
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ```
-No se requiere bibliografía externa.
+El archivo `referencias.bib` se conserva como archivo bibliográfico del proyecto. Añadir únicamente fuentes que hayan sido efectivamente consultadas y que aparezcan en las diapositivas o informes.
 
 ## Correspondencia con la guía-rúbrica
 - Un informe por cada equipo observado, sin evaluar al propio.
 - Identificación del evaluador, equipo evaluador, equipo evaluado, tema, actividad y fecha.
 - Seis dimensiones D1–D6, con nivel y evidencia concreta.
-- Nota sugerida con pesos oficiales: D1 10 %, D2 20 %, D3 15 %, D4 20 %, D5 25 % y D6 10 %.
-- Retroalimentación con punto fuerte y aspecto de mejora accionable.
+- Nota sugerida con los pesos oficiales: D1 10 %, D2 20 %, D3 15 %, D4 20 %, D5 25 % y D6 10 %.
+- Retroalimentación con un punto fuerte y un aspecto de mejora específico.
 - Extensión prevista: una a dos páginas por equipo.
 
-## Resultados sugeridos revisados
-| Equipo | Duración | Nota |
-|---|---:|---:|
-| #1 APS | 27 min | 8,38/10 |
-| #2 CMR | 21 min | 7,38/10 |
-| #4 GR | 37 min | 7,38/10 |
+## Observaciones sobre las exposiciones
+Los registros reflejan que los equipos explicaron sus técnicas y herramientas y realizaron demostraciones. En particular, el equipo #4 trabajó con ReqView y Gemini; Gilces realizó la demostración práctica, mientras Rivera participó en la exposición sin realizar una demostración individual. Esto no significa que Rivera no haya expuesto.
 
-Las notas son sugeridas, no sustituyen la calificación del docente.
+Las duraciones observadas fueron: APS 27 minutos, CMR 21 minutos y GR 37 minutos; el tiempo asignado era de 30 minutos. Se consignan como datos de observación, no como juicios sobre el dominio del tema.
 
-## Pendientes de precisión
-La guía solicita el título exacto declarado por cada equipo, además de evidencias concretas como número de diapositiva, término técnico o pregunta respondida. Las notas conservadas no contienen los títulos literales, números de diapositiva ni el texto de preguntas técnicas. No se inventaron estos datos. Antes de entregar, completar los títulos exactos y añadir los datos de diapositiva/pregunta si están en tus apuntes.
-
-No se incorporan grabaciones porque la guía prohíbe filmar o grabar a los expositores.
-
-## Criterios del informe (I1–I5)
-La guía califica el informe por completitud (20 %), objetividad (30 %), coherencia nivel-evidencia (25 %), cálculo (10 %) y retroalimentación (15 %). Esta estructura incluye esos cinco componentes; la valoración de objetividad puede mejorar al completar los datos específicos que faltan.
+## Notas sugeridas
+Las notas sugeridas deben coincidir con los niveles D1–D6 que aparecen en cada informe y con la fórmula oficial. La calificación definitiva corresponde al docente. Revisar el PDF compilado después de cualquier modificación de los archivos fuente.
 
 ## Integridad académica
-Las observaciones y duraciones proceden del registro del evaluador. Las calificaciones son sugeridas. No se atribuyen al equipo datos o referencias que no consten en las observaciones.
+Los TXT documentan las notas del evaluador. No se inventan preguntas, respuestas, números de diapositivas, fuentes ni capturas que no consten en los apuntes. No se incluyen grabaciones de audio o video.

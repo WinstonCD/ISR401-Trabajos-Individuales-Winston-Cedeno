@@ -1,0 +1,21 @@
+REGISTRO DE OBSERVACIONES — EQUIPO #1 APS
+Actividad: GA-SUM-02 (EXP-1)
+Tema: Técnicas de elicitación y herramientas automatizadas de apoyo a la IR
+Herramientas: Visual Paradigm y Figma Make
+Duración observada: 27 minutos (tiempo asignado: 30 minutos)
+
+- Arteaga explicó por qué es importante la elicitación.
+- Técnica 1: entrevistas. Explicó pasos, ventajas, limitaciones y cuándo utilizarla.
+- Técnica 2: prototipado. Explicó pasos, ventajas, limitaciones, tipos y cuándo utilizarlo.
+- Se explicó cómo se complementan entrevista, modelado, prototipado y validación.
+- Sánchez presentó Visual Paradigm: tipo, funciones relacionadas con IR, madurez, licencia y casos reales.
+- Sánchez presentó Figma Make: tipo, funciones relacionadas con IR, madurez, licencia y casos reales.
+- Se realizó una comparación de ambas herramientas.
+- Paca amplió la explicación sobre Figma Make.
+
+DEMOSTRACIÓN
+1. Arteaga completó una tabla de requisitos candidatos indicando fuente y tipo.
+2. Sánchez utilizó Visual Paradigm para explicar un caso de uso del PFC.
+3. Paca mostró cómo un prompt proporcionado a Figma Make generó un prototipo del PFC y explicó el prototipado generado por la IA.
+
+Nota del evaluador: registro redactado a partir de las observaciones tomadas durante la exposición. No es una transcripción literal.
