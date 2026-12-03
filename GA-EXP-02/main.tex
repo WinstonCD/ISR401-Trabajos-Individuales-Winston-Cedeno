@@ -1,93 +1,101 @@
-\documentclass[10pt,a4paper,onecolumn]{IEEEtran}
-\usepackage[T1]{fontenc}
+\documentclass[10pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
-\usepackage[spanish,es-tabla]{babel}
-\usepackage{lmodern,microtype,longtable,booktabs,array}
-\usepackage[left=18mm,right=18mm,top=15mm,bottom=16mm]{geometry}
-\usepackage[hidelinks]{hyperref}
-\setlength{\parindent}{.5em}\setlength{\parskip}{3pt}\setlength{\tabcolsep}{4pt}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=1.2cm]{geometry}
+\usepackage{array,tabularx,ragged2e,xcolor,colortbl}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
 \renewcommand{\arraystretch}{1.12}
-\newcommand{\cabecera}[3]{\begin{center}{\Large\textbf{Informe de evaluación de pares — Exposición ISR-401}}\\{\small GA-EXP-02 · GA-SUM-02 (EXP-1)}\end{center}
-\noindent\textbf{Evaluador:} Cedeño Avila Winston Damian \hfill \textbf{Equipo evaluador:} \#3 Jira y ChatGPT, CNVR\\
-\textbf{Equipo evaluado:} #1 APS\\
-\textbf{Tema:} Técnicas de elicitación y herramientas automatizadas de apoyo a la IR\\
-\textbf{Actividad:} GA-SUM-02 (EXP-1) \hfill \textbf{Fecha:} 2 de diciembre de 2026\\
-\textbf{Herramientas:} #2 Claude y Taiga \hfill \textbf{Tiempo asignado:} 30 min}
+\definecolor{azul}{RGB}{31,91,133}
+\definecolor{azulclaro}{RGB}{231,241,248}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}p{#1}}
+\pagestyle{empty}
 \begin{document}
-\cabecera{}{}{}
-\section*{Registro de indicadores observados}
+\begin{center}
+{\color{azul}\Large\bfseries Informe de Evaluación de Pares -- Exposición ISR-401}\\[-1pt]
+\rule{\linewidth}{1.1pt}
+\end{center}
 \small
-\begin{longtable}{@{}p{3.1cm}p{.55cm}p{11.2cm}@{}}
-\toprule\textbf{Criterio}&\textbf{Nivel}&\textbf{Evidencia concreta observada}\\\midrule
-D1 · Cumplimiento de la guía (10\%)&4&Se presentaron entrevistas y prototipado, ambas herramientas y demostraciones: tabla de requisitos candidatos, caso de uso en Visual Paradigm y prototipo en Figma Make. También se incluyó comparación y recomendación.\\\midrule
-D2 · Fundamentación conceptual (20\%)&3&Se explicaron pasos, ventajas, limitaciones y momentos de uso de entrevistas y prototipado. Se relacionaron con elicitación, modelado, prototipado y validación. Las notas no registran una referencia normativa explícita.\\\midrule
-D3 · Desarrollo técnico (15\%)&4&La comparación consideró tipo de herramienta, funciones para IR, madurez, licencia y casos de uso. Se observó el modelado de un caso de uso y la generación de un prototipo mediante un prompt.\\\midrule
-D4 · Análisis crítico y recomendación (20\%)&3&Se explicó que entrevista y prototipado se complementan y que las herramientas se aplican en actividades distintas. No quedaron anotadas dos razones específicas ni una limitación contextual detallada.\\\midrule
-D5 · Comunicación oral y visual (25\%)&3&Las diapositivas fueron legibles y el equipo respondió preguntas. La exposición duró 27 minutos: 3 minutos menos que los 30 asignados, fuera del rango de ±2.\\\midrule
-D6 · Fuentes y créditos (10\%)&4&Se observaron fuentes con datos de referencia en las diapositivas y, según la revisión realizada durante la exposición, las referencias estaban completas.\\\bottomrule
-\end{longtable}\normalsize
-\section*{Nota sugerida calculada}
-\[
-N=\frac{10D1+20D2+15D3+20D4+25D5+10D6}{40}
-\]
-Niveles: D1=4, D2=3, D3=4, D4=3, D5=3 y D6=4.\\
-Suma ponderada: 335. \textbf{Nota sugerida: 8,38/10.}
-\section*{Retroalimentación}
-\textbf{Punto fuerte:} La conexión entre entrevistas y prototipado se hizo visible con una tabla de requisitos, un caso de uso y un prototipo generado con Figma Make.\\
-\textbf{Aspecto a mejorar:} Ajustar el cierre al rango de 28 a 32 minutos y hacer explícitas dos razones contextuales y una limitación al justificar la herramienta recomendada.
-\smallskip\noindent\textit{Escala: 4 excelente; 3 bueno; 2 aceptable; 1 insuficiente; 0 ausente. Nota sugerida; la definitiva corresponde al docente.}
+\textbf{Evaluador:} Cedeño Avila Winston Damian \hfill \textbf{Equipo del evaluador:} Equipo \#3 Jira y ChatGPT, CNVR\\
+\textbf{Equipo evaluado:} #1 APS \hfill \textbf{Actividad:} GA-SUM-02 (EXP-1)\\
+\textbf{Fecha:} 2 de diciembre de 2026\\
+\textbf{Tema de la exposición:} Técnicas de elicitación y herramientas automatizadas de apoyo a la IR\\
+\textbf{Herramientas:} Visual Paradigm y Figma Make
+\par\vspace{3pt}
+\begin{tabularx}{\linewidth}{|C{0.6cm}|p{2.8cm}|C{0.7cm}|Y|}\hline
+\rowcolor{azulclaro}\textbf{D}&\textbf{Criterio}&\textbf{Nivel}&\textbf{Evidencia concreta observada}\\\hline
+\textbf{D1} & Cumplimiento de guía (10\%) & 4 & Se explicaron entrevistas y prototipado y las dos herramientas. Hubo demostraciones de una tabla de requisitos candidatos, un caso de uso en Visual Paradigm y un prototipo de Figma Make. \\ \hline
+\textbf{D2} & Fundamentación conceptual (20\%) & 4 & Arteaga explicó pasos, ventajas, limitaciones, tipos y momentos de uso de entrevistas y prototipado. También se explicó cómo se complementan entrevista, modelado, prototipado y validación. \\ \hline
+\textbf{D3} & Desarrollo técnico (15\%) & 4 & La comparación abordó fase de IR, resultado, uso de IA, trazabilidad, curva de aprendizaje, costo y riesgo. Se mostró un caso de uso y un prototipo del PFC. \\ \hline
+\textbf{D4} & Análisis y recomendación (20\%) & 4 & La recomendación relacionó entrevistas con obtención de información, prototipado con validación, Visual Paradigm con modelado y trazabilidad y Figma Make con validación rápida con usuarios. \\ \hline
+\textbf{D5} & Comunicación oral y visual (25\%) & 3 & Las diapositivas fueron legibles y el equipo respondió preguntas. La duración fue de 27 minutos frente a los 30 asignados, una diferencia de 3 minutos respecto del margen de ±2. \\ \hline
+\textbf{D6} & Fuentes y créditos (10\%) & 4 & El evaluador confirmó que las diapositivas mostraban fuentes con autor, año y URL o norma. \\ \hline
+\multicolumn{4}{|p{\dimexpr\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|}{\textbf{Nota sugerida calculada:} 9,38/10. Duración: 27 minutos (tiempo asignado: 30 minutos).}\\\hline
+\end{tabularx}
+\vspace{4pt}
+\textbf{Retroalimentación al equipo expositor}\\
+\textbf{Punto fuerte:} La exposición presentó un flujo aplicado al PFC: entrevista, requisitos candidatos, modelo de casos de uso, prototipo y verificación. Las demostraciones permitieron ver el aporte complementario de ambas herramientas.\\[2pt]
+\textbf{Aspecto a mejorar:} Ajustar la duración para quedar entre 28 y 32 minutos y conservar tiempo suficiente para las preguntas y el cierre.
+\vfill
+\footnotesize \textit{Fórmula: } $N=(10D1+20D2+15D3+20D4+25D5+10D6)/40$. La nota es sugerida y no sustituye la calificación del docente.
 \clearpage
-\begin{center}{\Large\textbf{Informe de evaluación de pares — Exposición ISR-401}}\\{\small GA-EXP-02 · GA-SUM-02 (EXP-1)}\end{center}
-\noindent\textbf{Evaluador:} Cedeño Avila Winston Damian \hfill \textbf{Equipo evaluador:} \#3 Jira y ChatGPT, CNVR\\
-\textbf{Equipo evaluado:} \#2 CMR\\
-\textbf{Tema:} Técnicas de elicitación y herramientas automatizadas de apoyo a la IR\\
-\textbf{Actividad:} GA-SUM-02 (EXP-1) \hfill \textbf{Fecha:} 2 de diciembre de 2026\\
-\textbf{Herramientas:} Claude y Taiga \hfill \textbf{Tiempo asignado:} 30 min
-\section*{Registro de indicadores observados}
-\small\begin{longtable}{@{}p{3.1cm}p{.55cm}p{11.2cm}@{}}
-\toprule\textbf{Criterio}&\textbf{Nivel}&\textbf{Evidencia concreta observada}\\\midrule
-D1 · Cumplimiento de la guía (10\%)&4&Se presentaron técnicas y herramientas y demostraciones: Claude para apoyar la elaboración de requisitos; Taiga para organizar el proyecto, crear una historia de usuario, un sprint y un tablero Kanban. También se abordó la comparación y se emitió una recomendación.\\\midrule
-D2 · Fundamentación conceptual (20\%)&3&Se explicó el uso de Claude como apoyo a IR y se advirtió que la IA puede producir información incorrecta o inventada, por lo que debe revisarse. Las notas no registran tres conceptos del encuadre ni una referencia normativa concreta.\\\midrule
-D3 · Desarrollo técnico (15\%)&3&Se mostró Claude para apoyar requisitos y Taiga para organizar el trabajo. La demostración incluyó historia de usuario, sprint y tablero Kanban; no quedaron registrados tres criterios explícitos de comparación.\\\midrule
-D4 · Análisis crítico y recomendación (20\%)&3&Se recomendó utilizar Claude como apoyo y no como sustituto de la revisión humana, justificándolo con el riesgo de alucinaciones. No quedaron registradas dos razones adicionales vinculadas al contexto.\\\midrule
-D5 · Comunicación oral y visual (25\%)&2&Las diapositivas fueron legibles y el equipo respondió preguntas. Duración: 21 minutos, 9 menos que los 30 asignados. Hubo pausas aproximadas de 7 minutos para acceder a Claude y 2 minutos al abrir Taiga, además de dificultades técnicas.\\\midrule
-D6 · Fuentes y créditos (10\%)&4&Se observaron fuentes con datos de referencia en las diapositivas y, según la revisión realizada durante la exposición, las referencias estaban completas.\\\bottomrule
-\end{longtable}\normalsize
-\section*{Nota sugerida calculada}
-\[
-N=\frac{10D1+20D2+15D3+20D4+25D5+10D6}{40}
-\]
-Niveles: D1=4, D2=3, D3=3, D4=3, D5=2 y D6=4.\\
-Suma ponderada: 295. \textbf{Nota sugerida: 7,38/10.}
-\section*{Retroalimentación}
-\textbf{Punto fuerte:} La advertencia sobre respuestas incorrectas de IA se acompañó con una recomendación de revisión humana. Taiga se mostró mediante historia de usuario, sprint y Kanban.\\
-\textbf{Aspecto a mejorar:} Probar los accesos y preparar capturas de respaldo. Incorporar criterios explícitos a la comparación y distribuir el contenido para acercarse a 30 minutos.
-\smallskip\noindent\textit{Escala: 4 excelente; 3 bueno; 2 aceptable; 1 insuficiente; 0 ausente. Nota sugerida; la definitiva corresponde al docente.}
+\begin{center}
+{\color{azul}\Large\bfseries Informe de Evaluación de Pares -- Exposición ISR-401}\\[-1pt]
+\rule{\linewidth}{1.1pt}
+\end{center}
+\small
+\textbf{Evaluador:} Cedeño Avila Winston Damian \hfill \textbf{Equipo del evaluador:} Equipo \#3 Jira y ChatGPT, CNVR\\
+\textbf{Equipo evaluado:} #2 CMR \hfill \textbf{Actividad:} GA-SUM-02 (EXP-1)\\
+\textbf{Fecha:} 2 de diciembre de 2026\\
+\textbf{Tema de la exposición:} Técnicas de elicitación y herramientas automatizadas de apoyo a la IR\\
+\textbf{Herramientas:} Claude y Taiga
+\par\vspace{3pt}
+\begin{tabularx}{\linewidth}{|C{0.6cm}|p{2.8cm}|C{0.7cm}|Y|}\hline
+\rowcolor{azulclaro}\textbf{D}&\textbf{Criterio}&\textbf{Nivel}&\textbf{Evidencia concreta observada}\\\hline
+\textbf{D1} & Cumplimiento de guía (10\%) & 4 & Se explicaron las técnicas de elicitación y las herramientas Claude y Taiga. Se demostraron Claude para apoyar requisitos y Taiga para crear una historia de usuario, un sprint y un tablero Kanban. \\ \hline
+\textbf{D2} & Fundamentación conceptual (20\%) & 4 & Robinson explicó Claude, Taiga y las técnicas de elicitación. Mendoza aclaró que Claude se utiliza solo como apoyo y Chavarría explicó que la IA generativa puede presentar alucinaciones, por lo que se deben verificar sus resultados. \\ \hline
+\textbf{D3} & Desarrollo técnico (15\%) & 4 & La tabla comparativa trató actividad de IR, madurez y evidencia, costo y licencia, curva de aprendizaje y tratamiento de datos. En vivo se mostró Claude y la gestión del proyecto en Taiga. \\ \hline
+\textbf{D4} & Análisis y recomendación (20\%) & 4 & La recomendación fue utilizar Claude como apoyo para elaborar y revisar requisitos y Taiga para organizarlos y darles seguimiento. Se reconoció como limitación el riesgo de alucinaciones de la IA generativa. \\ \hline
+\textbf{D5} & Comunicación oral y visual (25\%) & 3 & Las diapositivas fueron legibles y el equipo respondió preguntas. Hubo pausas aproximadas de 7 minutos para iniciar sesión en Claude y 2 minutos al abrir Taiga. La exposición duró 21 minutos frente a los 30 asignados. \\ \hline
+\textbf{D6} & Fuentes y créditos (10\%) & 4 & El evaluador confirmó que las diapositivas mostraban fuentes con autor, año y URL o norma. \\ \hline
+\multicolumn{4}{|p{\dimexpr\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|}{\textbf{Nota sugerida calculada:} 9,38/10. Duración: 21 minutos (tiempo asignado: 30 minutos).}\\\hline
+\end{tabularx}
+\vspace{4pt}
+\textbf{Retroalimentación al equipo expositor}\\
+\textbf{Punto fuerte:} El equipo explicó el uso complementario de Claude y Taiga y advirtió expresamente sobre las alucinaciones de la IA. La demostración de historia de usuario, sprint y tablero Kanban permitió observar el uso práctico de Taiga.\\[2pt]
+\textbf{Aspecto a mejorar:} Comprobar con anticipación el inicio de sesión en Claude y Taiga y preparar una alternativa de respaldo, para aprovechar mejor los 30 minutos asignados.
+\vfill
+\footnotesize \textit{Fórmula: } $N=(10D1+20D2+15D3+20D4+25D5+10D6)/40$. La nota es sugerida y no sustituye la calificación del docente.
 \clearpage
-\begin{center}{\Large\textbf{Informe de evaluación de pares — Exposición ISR-401}}\\{\small GA-EXP-02 · GA-SUM-02 (EXP-1)}\end{center}
-\noindent\textbf{Evaluador:} Cedeño Avila Winston Damian \hfill \textbf{Equipo evaluador:} \#3 Jira y ChatGPT, CNVR\\
-\textbf{Equipo evaluado:} \#4 GR\\
-\textbf{Tema:} Técnicas de elicitación y herramientas automatizadas de apoyo a la IR\\
-\textbf{Actividad:} GA-SUM-02 (EXP-1) \hfill \textbf{Fecha:} 2 de diciembre de 2026\\
-\textbf{Herramientas:} ReqView y Gemini \hfill \textbf{Tiempo asignado:} 30 min
-\section*{Registro de indicadores observados}
-\small\begin{longtable}{@{}p{3.1cm}p{.55cm}p{11.2cm}@{}}
-\toprule\textbf{Criterio}&\textbf{Nivel}&\textbf{Evidencia concreta observada}\\\midrule
-D1 · Cumplimiento de la guía (10\%)&4&Se explicó el contexto, la entrevista semiestructurada y la observación directa o shadowing, además de ReqView y Gemini. Gilces preparó un prompt, revisó y corrigió resultados, creó requisitos STRS/SRS y exportó a DOCX.\\\midrule
-D2 · Fundamentación conceptual (20\%)&3&Se identificaron entrevista semiestructurada y observación directa o shadowing y se relacionaron con el contexto. También se mostró la revisión de resultados de IA. Las notas no registran tres conceptos del encuadre ni referencia normativa explícita.\\\midrule
-D3 · Desarrollo técnico (15\%)&3&La demostración incluyó generación y revisión con Gemini, creación de requisitos STRS/SRS, vinculación y exportación a DOCX con ReqView. Las notas no detallan tres criterios medibles usados en la comparación.\\\midrule
-D4 · Análisis crítico y recomendación (20\%)&3&Se recomendó indicar a la IA que no invente funciones no respaldadas por el texto y se mostraron correcciones y una medida de mitigación. No se registraron dos razones adicionales vinculadas al contexto.\\\midrule
-D5 · Comunicación oral y visual (25\%)&2&Las diapositivas fueron legibles y el equipo respondió preguntas. Duración: 37 minutos, 7 más que los 30 asignados, fuera del rango de ±2. Rivera participó en la exposición y Gilces realizó la demostración práctica.\\\midrule
-D6 · Fuentes y créditos (10\%)&4&Se observaron fuentes con datos de referencia en las diapositivas y, según la revisión realizada durante la exposición, las referencias estaban completas.\\\bottomrule
-\end{longtable}\normalsize
-\section*{Nota sugerida calculada}
-\[
-N=\frac{10D1+20D2+15D3+20D4+25D5+10D6}{40}
-\]
-Niveles: D1=4, D2=3, D3=3, D4=3, D5=2 y D6=4.\\
-Suma ponderada: 295. \textbf{Nota sugerida: 7,38/10.}
-\section*{Retroalimentación}
-\textbf{Punto fuerte:} La demostración permitió seguir el flujo: prompt, revisión y corrección en Gemini, gestión y vinculación de requisitos STRS/SRS en ReqView y exportación a DOCX.\\
-\textbf{Aspecto a mejorar:} Priorizar pasos para ajustarse a 28–32 minutos, repartir la parte práctica y explicitar los criterios usados para comparar las herramientas.
-\smallskip\noindent\textit{Escala: 4 excelente; 3 bueno; 2 aceptable; 1 insuficiente; 0 ausente. Nota sugerida; la definitiva corresponde al docente.}
+\begin{center}
+{\color{azul}\Large\bfseries Informe de Evaluación de Pares -- Exposición ISR-401}\\[-1pt]
+\rule{\linewidth}{1.1pt}
+\end{center}
+\small
+\textbf{Evaluador:} Cedeño Avila Winston Damian \hfill \textbf{Equipo del evaluador:} Equipo \#3 Jira y ChatGPT, CNVR\\
+\textbf{Equipo evaluado:} #4 GR \hfill \textbf{Actividad:} GA-SUM-02 (EXP-1)\\
+\textbf{Fecha:} 2 de diciembre de 2026\\
+\textbf{Tema de la exposición:} Técnicas de elicitación y herramientas automatizadas de apoyo a la IR\\
+\textbf{Herramientas:} ReqView y Gemini
+\par\vspace{3pt}
+\begin{tabularx}{\linewidth}{|C{0.6cm}|p{2.8cm}|C{0.7cm}|Y|}\hline
+\rowcolor{azulclaro}\textbf{D}&\textbf{Criterio}&\textbf{Nivel}&\textbf{Evidencia concreta observada}\\\hline
+\textbf{D1} & Cumplimiento de guía (10\%) & 4 & El equipo presentó el contexto del PFC, las técnicas y ReqView y Gemini. Gilces demostró prompt y acta anonimizada, auditoría de resultados, creación de requisitos en STRS y SRS y exportación a DOCX. \\ \hline
+\textbf{D2} & Fundamentación conceptual (20\%) & 4 & Rivera explicó la entrevista semiestructurada y la observación directa (shadowing). La exposición trató ReqView y Gemini y sus usos en el trabajo de requisitos. \\ \hline
+\textbf{D3} & Desarrollo técnico (15\%) & 3 & Gilces comparó ReqView con Gemini y mostró creación de proyecto, registro y vinculación de requisitos y formatos de exportación. En las notas no quedaron enumerados los criterios concretos de comparación. \\ \hline
+\textbf{D4} & Análisis y recomendación (20\%) & 4 & Gilces indicó que se debe pedir a Gemini que no invente funciones no respaldadas por el texto. Mostró auditoría de corrección, una solución al inconveniente al enlazar requisitos y una recomendación de prevención y mitigación. \\ \hline
+\textbf{D5} & Comunicación oral y visual (25\%) & 3 & Las diapositivas fueron legibles y el equipo respondió preguntas. La exposición duró 37 minutos frente a los 30 asignados. Gilces hizo la demostración práctica; Rivera participó en la exposición, pero no realizó una demostración individual. \\ \hline
+\textbf{D6} & Fuentes y créditos (10\%) & 4 & El evaluador confirmó que las diapositivas mostraban fuentes con autor, año y URL o norma. \\ \hline
+\multicolumn{4}{|p{\dimexpr\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|}{\textbf{Nota sugerida calculada:} 9,00/10. Duración: 37 minutos (tiempo asignado: 30 minutos).}\\\hline
+\end{tabularx}
+\vspace{4pt}
+\textbf{Retroalimentación al equipo expositor}\\
+\textbf{Punto fuerte:} La demostración de Gilces fue práctica y detallada: revisó resultados de Gemini, creó y vinculó requisitos en ReqView y mostró la exportación a DOCX. Explicó la importancia de no aceptar funciones inventadas por la IA.\\[2pt]
+\textbf{Aspecto a mejorar:} Distribuir la demostración práctica entre los integrantes y priorizar sus pasos principales para ajustarse a los 30 minutos asignados.
+\vfill
+\footnotesize \textit{Fórmula: } $N=(10D1+20D2+15D3+20D4+25D5+10D6)/40$. La nota es sugerida y no sustituye la calificación del docente.
 \end{document}

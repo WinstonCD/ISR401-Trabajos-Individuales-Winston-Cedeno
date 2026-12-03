@@ -1,0 +1,45 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=1.2cm]{geometry}
+\usepackage{array,tabularx,ragged2e,xcolor,colortbl}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\definecolor{azul}{RGB}{31,91,133}
+\definecolor{azulclaro}{RGB}{231,241,248}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}p{#1}}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\color{azul}\Large\bfseries Informe de Evaluación de Pares -- Exposición ISR-401}\\[-1pt]
+\rule{\linewidth}{1.1pt}
+\end{center}
+\small
+\textbf{Evaluador:} Cedeño Avila Winston Damian \hfill \textbf{Equipo del evaluador:} Equipo \#3 Jira y ChatGPT, CNVR\\
+\textbf{Equipo evaluado:} #4 GR \hfill \textbf{Actividad:} GA-SUM-02 (EXP-1)\\
+\textbf{Fecha:} 2 de diciembre de 2026\\
+\textbf{Tema de la exposición:} Técnicas de elicitación y herramientas automatizadas de apoyo a la IR\\
+\textbf{Herramientas:} ReqView y Gemini
+\par\vspace{3pt}
+\begin{tabularx}{\linewidth}{|C{0.6cm}|p{2.8cm}|C{0.7cm}|Y|}\hline
+\rowcolor{azulclaro}\textbf{D}&\textbf{Criterio}&\textbf{Nivel}&\textbf{Evidencia concreta observada}\\\hline
+\textbf{D1} & Cumplimiento de guía (10\%) & 4 & El equipo presentó el contexto del PFC, las técnicas y ReqView y Gemini. Gilces demostró prompt y acta anonimizada, auditoría de resultados, creación de requisitos en STRS y SRS y exportación a DOCX. \\ \hline
+\textbf{D2} & Fundamentación conceptual (20\%) & 4 & Rivera explicó la entrevista semiestructurada y la observación directa (shadowing). La exposición trató ReqView y Gemini y sus usos en el trabajo de requisitos. \\ \hline
+\textbf{D3} & Desarrollo técnico (15\%) & 3 & Gilces comparó ReqView con Gemini y mostró creación de proyecto, registro y vinculación de requisitos y formatos de exportación. En las notas no quedaron enumerados los criterios concretos de comparación. \\ \hline
+\textbf{D4} & Análisis y recomendación (20\%) & 4 & Gilces indicó que se debe pedir a Gemini que no invente funciones no respaldadas por el texto. Mostró auditoría de corrección, una solución al inconveniente al enlazar requisitos y una recomendación de prevención y mitigación. \\ \hline
+\textbf{D5} & Comunicación oral y visual (25\%) & 3 & Las diapositivas fueron legibles y el equipo respondió preguntas. La exposición duró 37 minutos frente a los 30 asignados. Gilces hizo la demostración práctica; Rivera participó en la exposición, pero no realizó una demostración individual. \\ \hline
+\textbf{D6} & Fuentes y créditos (10\%) & 4 & El evaluador confirmó que las diapositivas mostraban fuentes con autor, año y URL o norma. \\ \hline
+\multicolumn{4}{|p{\dimexpr\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|}{\textbf{Nota sugerida calculada:} 9,00/10. Duración: 37 minutos (tiempo asignado: 30 minutos).}\\\hline
+\end{tabularx}
+\vspace{4pt}
+\textbf{Retroalimentación al equipo expositor}\\
+\textbf{Punto fuerte:} La demostración de Gilces fue práctica y detallada: revisó resultados de Gemini, creó y vinculó requisitos en ReqView y mostró la exportación a DOCX. Explicó la importancia de no aceptar funciones inventadas por la IA.\\[2pt]
+\textbf{Aspecto a mejorar:} Distribuir la demostración práctica entre los integrantes y priorizar sus pasos principales para ajustarse a los 30 minutos asignados.
+\vfill
+\footnotesize \textit{Fórmula: } $N=(10D1+20D2+15D3+20D4+25D5+10D6)/40$. La nota es sugerida y no sustituye la calificación del docente.
+\end{document}
