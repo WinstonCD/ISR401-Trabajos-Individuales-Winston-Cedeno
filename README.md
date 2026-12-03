@@ -1,4 +1,3 @@
-
 # Ingeniería de Requisitos - ISR401
 
 **Universidad:** Universidad Técnica Estatal de Quevedo  
@@ -13,15 +12,18 @@
 Repositorio académico para desarrollar las actividades de Ingeniería de Requisitos (ISR-401).
 
 ## Actividades
-- TA-IND-01: Actividad Autónoma 1.
+- [FORM-TL-01](FORM-TL-01/README.md): Formato de trabajo.
+- [TA-IND-01](TA-IND-01/README.md): Actividad Autónoma 1.
+- [TA-IND-02](TA-IND-02/README.md): Actividad Autónoma 2.
+- [GA-EXP-02](GA-EXP-02/README.md): Informe individual de coevaluación de las exposiciones de los compañeros.
 
 ## Organización del repositorio
-Cada actividad tendrá su propia carpeta con los documentos LaTeX, archivos bibliográficos y PDF compilado.
+Cada actividad tiene su propia carpeta con los documentos fuente, archivos auxiliares y un README con las indicaciones de uso. Los informes LaTeX se compilan en Overleaf o en una instalación local de TeX.
 
 ## Herramientas
 - GitHub para control de versiones.
 - LaTeX para elaboración de informes.
-- BibLaTeX para referencias en formato IEEE.
+- BibLaTeX para referencias en formato IEEE cuando la actividad requiere bibliografía.
 
 ## Autor
 Cedeño Avila Winston Damian.
