@@ -18,12 +18,12 @@ Repositorio académico para desarrollar las actividades de Ingeniería de Requis
 - [GA-EXP-02](GA-EXP-02/README.md): Informe individual de coevaluación de las exposiciones de los compañeros.
 
 ## Organización del repositorio
-Cada actividad tiene su propia carpeta con los documentos fuente, archivos auxiliares y un README con las indicaciones de uso. Los informes LaTeX se compilan en Overleaf o en una instalación local de TeX.
+Cada actividad tiene su propia carpeta con documentos fuente, archivos auxiliares y README de compilación. Los informes LaTeX se compilan en Overleaf o localmente.
 
 ## Herramientas
 - GitHub para control de versiones.
 - LaTeX para elaboración de informes.
-- BibLaTeX para referencias en formato IEEE cuando la actividad requiere bibliografía.
+- BibLaTeX para referencias IEEE cuando la actividad requiere bibliografía.
 
 ## Autor
 Cedeño Avila Winston Damian.
